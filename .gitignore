@@ -1,0 +1,50 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+._*
+*.tmp
+
+# Signing material (never publish certificates or provisioning profiles)
+*.p12
+*.mobileprovision
+*.keystore
+*.jks
+*.pfx
+*.pem
+*.key
+
+# Local IDE / tooling
+.vs/
+.idea/
+*.user
+*.suo
+
+# Large assets published separately in WeNight-assets.zip (GitHub Release)
+/maqueta/material/Fonts.zip
+/final/refs/android5_sdk16beta/air16_sdk_win.zip
+/maqueta/material/docs/wetransfer-4c9114.zip
+
+# Backup / duplicate archives kept outside the repository
+/final/material/WeNight.zip
+/final/material/iconosandroidyapple.zip
+/final/material/iconosandroidyapple/iconos_Apple.zip
+/final/material/iconosandroidyapple/iconosios.zip
+/final/material/material_googleplay.zip
+/final/material/splashscreenswenightiphone5.zip
+/final/material2/botonesennegro.zip
+/final/material2/interfacenuevowenight.zip
+/final/material2/reinterfacenuevowenight.zip
+/final/material2/rewenightactualizacingraficos.zip
+/final/refs/enviarFilePost.rar
+/final/WeNight_docs.zip
+/maqueta/wenight_maqueta_1.3.zip
+/maqueta/wenight_maqueta_1.4.rar
+/maqueta/wenight_maqueta_old.rar
+/maqueta/material/docs/maqueta_back.rar
+/final/**/WeNight-app - copia.xml
+/maqueta/wenight_maqueta/css/Copy of app.css
+
+# Confidential / commercial documents kept outside the repository
+/maqueta/docs/
+/maqueta/material/docs/APP_Ocio_Nocturno_16_12_2013.pdf
