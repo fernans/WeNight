@@ -1,0 +1,50 @@
+API PHP APPEXCHANGE
+-------------------
+v01
+
+---------------------------------------------------------------------
+datosUsuario.php	id & nombre & idRedSocial & idUsuarioRedSocial
+----------------
+id:		(int) id de usuario
+nombre:	(string) nombre de usuario
+idRedSocial:	(int) 1:Facebook , 2:Twitter
+idUsuarioRedSocial:	(string) id del usuario en la red social
+
+Datos pasados: 	nombre, idRedSocial, idUsuarioRedSocial
+-> Inserta nuevo usuario en la BBDD
+JSON ->	status, id, nombre, idRedSocial, idUsuarioRedSocial, foto
+
+Datos pasados: 	id Y (nombre O idRedSocial O idUsuarioRedSocial)
+-> Modifica el usuario con 'id'
+JSON ->	status, id, nombre, idRedSocial, idUsuarioRedSocial, foto
+
+Datos pasados: 	id, "HTTP_RAW_POST_DATA"
+-> Inserta/Modifica la imagen del usuario con 'id'
+JSON ->	status, id, nombre, idRedSocial, idUsuarioRedSocial, foto
+
+
+
+---------------------------------------------------------------------
+amigos.php		id & usuario & amigo & estado & limit
+----------
+id:			(int) id de amistad
+usuario:	(int) id del usuario que inicia la solicitud
+amigo:		(int) id del usuario que recibe la solicitud
+estado:		(int) 0:solicitud en espera, 1:solicitud iniciada por 'usuario' aceptada, 2:solicitud iniciada por 'amigo' aceptada
+limit:	(int) número de registros a mostrar (def=10)
+
+Datos pasados: 	usuario
+-> Devuelve el listado de amigos
+JSON ->	status, lista:{ idam, usuario, id, nombre, estado, ubicacion:{lon, lat}, foto}
+
+Datos pasados: 	usuario, amigo
+-> Crea nueva solicitud de amistad
+JSON ->	status, nuevo
+
+Datos pasados: id, estado	
+-> Actualiza el estado (estado=1: confirma la amistad)
+JSON ->	status, id, nuevoEstado
+
+
+
+

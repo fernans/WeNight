@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<!-- 
+	Usage:
+
+	To localize the description, use the following format for the description element.
+	<description>
+	<text xml:lang="en">English App description goes here</text>
+	<text xml:lang="fr">French App description goes here</text>
+	<text xml:lang="ja">Japanese App description goes here</text>
+	</description>
+
+	To localize the name, use the following format for the name element.
+	<name>
+	<text xml:lang="en">English App name goes here</text>
+	<text xml:lang="fr">French App name goes here</text>
+	<text xml:lang="ja">Japanese App name goes here</text>
+	</name>
+-->
+<application xmlns="http://ns.adobe.com/air/application/15.0">
+  <id>WeNight</id>
+  <versionNumber>1.0</versionNumber>
+  <filename>weNight</filename>
+  <description/>
+  <name>weNight</name>
+  <copyright/>
+  <initialWindow>
+    <content>WeNight.swf</content>
+    <systemChrome>standard</systemChrome>
+    <transparent>false</transparent>
+    <visible>true</visible>
+    <fullScreen>true</fullScreen>
+    <aspectRatio>portrait</aspectRatio>
+    <renderMode>auto</renderMode>
+    <autoOrients>false</autoOrients></initialWindow>
+  <icon>
+    <image48x48>AppIconsForPublish/ios/apple48.png</image48x48>
+    <image72x72>AppIconsForPublish/ios/apple72.png</image72x72>
+    <image29x29>AppIconsForPublish/ios/apple29.png</image29x29>
+    <image57x57>AppIconsForPublish/ios/apple57.png</image57x57>
+    <image114x114>AppIconsForPublish/ios/apple114.png</image114x114>
+    <image512x512>AppIconsForPublish/ios/apple512.png</image512x512>
+    <image50x50>AppIconsForPublish/ios/apple50.png</image50x50>
+    <image58x58>AppIconsForPublish/ios/apple58.png</image58x58>
+    <image100x100>AppIconsForPublish/ios/apple100.png</image100x100>
+    <image144x144>AppIconsForPublish/ios/apple144.png</image144x144>
+    <image1024x1024>AppIconsForPublish/ios/apple1024.png</image1024x1024>          
+   
+    
+    
+  </icon>
+  <customUpdateUI>false</customUpdateUI>
+  <allowBrowserInvocation>false</allowBrowserInvocation>
+  
+  <iPhone>
+    <InfoAdditions><![CDATA[
+  <key>UIDeviceFamily</key>
+  <array>
+    <string>1</string>
+    <string>2</string>
+  </array>
+]]></InfoAdditions>
+    <requestedDisplayResolution>high</requestedDisplayResolution>
+  </iPhone>
+  <versionLabel/>
+  <android>
+    <manifestAdditions><![CDATA[<manifest>
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+<application android:enabled="true" android:hardwareAccelerated="true">
+	<activity android:name="com.facebook.LoginActivity"/>
+	<activity android:name="com.freshplanet.ane.AirFacebook.LoginActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"></activity>
+	<activity android:name="com.freshplanet.ane.AirFacebook.DialogActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"></activity>
+	<activity android:name="com.freshplanet.ane.AirFacebook.ExtendAccessTokenActivity"></activity>
+    </application>
+</manifest>]]></manifestAdditions>
+  </android>
+  
+  
+  
+  
+  
+  <extensions>
+    <extensionID>com.freshplanet.AirFacebook</extensionID>
+    <extensionID>pl.mateuszmackowiak.nativeANE.NativeDialogs</extensionID>
+  </extensions>
+</application>

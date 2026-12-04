@@ -1,0 +1,119 @@
+
+/* -----------------------------------------
+   fonts
+----------------------------------------- */
+@charset "utf-8";
+
+@font-face {
+ font-family: 'Open Sans', sans-serif;
+ src:url(font/Ferrovial-Regular.otf);
+}
+
+
+
+/* -----------------------------------------
+   global
+----------------------------------------- */
+*{padding:0; margin:0 auto; font-family: 'Open Sans', sans-serif; font-weight:300; }
+a{ text-decoration:none; color:#FFF !important;}
+
+body, a
+{
+	z-index: 1;
+ font-family:miFuente, miFuenteIE;
+}
+li{list-style:none;}
+
+.backgroundimage {
+	background-image: url(../img/background.png);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    -o-background-size: cover;
+    background-size: cover;
+}
+
+section {padding: 0px; margin:0px; border:0px;}
+
+select {
+	width: 100px;
+}
+
+/* -----------------------------------------
+   top
+----------------------------------------- */
+.topspace{
+	margin-top:100px;	
+}
+.nTop {
+	position:fixed;
+	left:0px;
+	top:0px;
+	width:100%;
+	height: 82px;
+	z-index:2;
+	color: #FFFFFF;
+	background-color: #485956;
+	--background-image: url(../img/nTop.png);
+	vertical-align: middle;
+}
+
+
+/* -----------------------------------------
+   options
+----------------------------------------- */
+.options{
+	left:0px;
+	width:100%;
+	text-align: center;
+}
+.option {
+	width: 20%;
+	display: inline-block;
+	text-align: center;
+	border: 1px solid yellow;
+}
+
+
+
+/* -----------------------------------------
+   contenido
+----------------------------------------- */
+
+.contenido{
+	width:100%;
+}
+
+
+
+
+/* -----------------------------------------
+   navBttm
+----------------------------------------- */
+.navBttm{
+	position:fixed;
+	left:0px;
+	padding: 0px;
+	margin: 0px;
+	bottom:-5px;
+	width:100%;
+}
+
+.banner {
+	margin-bottom: -5px;
+	border: 0px solid green;
+}
+
+.Bttm  {
+	width: 25%;
+	margin-bottom: -5px;
+	border: 0px solid red;
+}
+
+
+
+/* -----------------------------------------
+   end
+----------------------------------------- */
+
+
+

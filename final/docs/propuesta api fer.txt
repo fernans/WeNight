@@ -1,0 +1,192 @@
+Indico las consultas que pueden hacerme falta.
+Indico que parametros enviaria (para poder hacer la consulta)
+y que parametros necesitaria recibir como respuesta.
+
+He clasificado las consultas por apartados de la app.
+Se pueden poner en carpetas separadas (pero eso ya... al gusto)
+[si no hay conflicto de nombres pueden ir todas juntas]
+
+las solicitudes se enviaran con los parametros por POST
+SOLO cuando se adjunte imagen se hará por RAW (si no... por parametros post normales)
+la respuesta siempre será texto un objeto en formato JSON
+*** opcional: puede pasar un solo parametro 'data' que sea un JSON con todos los parametros que indico ***
+
+todas las respuesta (aunque no lo ponga explicitamente) llevarán un "status"
+siendo 1 si no hay ningun tipo de error
+y utilizando otros valores para identificar problemas
+(faltan parametros, el usuario indicado no es valido, etc)
+
+---------------------------
+Identificacion:
+
+usuario_nuevo
+in:  id_redsocial, tipo_redsocial, nombre
+out: usuario.id
+
+usuario_identificar
+in:  id_redosocial, tipo_redsocial
+out: usuario.id
+
+usuario_detalle
+in:  usuario.id
+out: usuario.nombre, usuario.estado, usuario.foto, usuario.numAmigos, usuario.localidad
+
+usuario_guardar
+in:  usuario.id, [usuario.nombre], [usuario_genero], [usuario_fecha], [usuario.localidad]
+out:
+
+usuario_guardarFoto
+in:  usuario.id, RAW:foto.jpg
+out:
+
+localidades
+in:  usuario.id
+out: data[{id,nombre}{...}]
+
+---------------------------
+Amigos:
+
+amigos_lista
+in:  usuario.id, orden=(ahora|distancia|alfa), [gps_lat, gps_lon]
+out: {usuaio.id, usuario.foto, usuario.nombre, usuario.estado, numAmigosComunes, evento.id, evento.titulo, evento.fecha}{...}
+***** orden
+  =ahora      tomar de cada amigo el evento al que estan apuntados, ordenar por fecha (y al final de la lista los que no esten apuntados a ningun evento)
+  =distancia  tomar de cada amigo el evento al que estan apuntados, ordenar ascendente distancia=(gps_lat-local.lat)+(gps_lon-local.lon)
+  =alfa       ordenar alfabeticamente por nombre del amigo
+
+amigos_detalle
+in:  usuario.id, amigo.id
+out: amigo.id, amigo.foto, amigo.nombre, amigo.estado, amigo.numAmigosComunes
+
+amigos_dejar
+in:  usuario.id, amigo.id
+out:
+
+amigos_eventos
+in:  usuario.id, amigo.id, fecha
+out: {evento.id, evento.titulo, evento.fecha}{...}
+
+---------------------------
+Solicitudes:
+
+solicitudes_lista
+in:  usuario.id
+out: {solicitante.id, solicitante.nombre, solicitante.foto, solicitante.ubicacion, solicitante.numAmigos, solicitante.numAmigosComunes}{...}
+***** mostrar solo las solicitudes pendientes hacia el usuario (no las enviadas por el usuario)
+
+solicitudes_respuesta
+in:  usuario.id, solicitante.id, aceptar=(true|false)
+out:
+
+solicitudes_nueva
+in:  usuario.id, solicitante.id
+out:
+
+---------------------------
+Locales:
+
+locales_lista
+in:  usuario.id, orden=(ahora|distancia|alfa|favoritos|amigos), filtro=(cerca|localidad|todos), [gps_lat, gps_lon], texto
+out: {local.id, local.nombre, local.localidad, local.direccion, local.logo, localFavorito, [evento.id, evento.titulo, evento.fecha, evento.totalAsistentes, numAmigosAsistentes, soyAsistente]}{...}
+***** orden
+  = ahora, tomar de cada local el evento mas proximo a la fecha/hora actual
+  = distancia, ordendar ascendente por (gps_lon-local.lon)+(gps_lat-local.lat)
+  = alfa, ordenar alfabeticamente por nombre de local
+  = favoritos, ordenar alfabeticamente, primero aquellos locales que sean favoritos
+  = amigos, tomar de cada local el evento mas proximo a la fecha/hora actual, contar el numero de asistentes que sean amigos del usuario indicado
+***** filtro
+  = cerca, (gps_lon-local.lon)+(gps_lat-local.lat) sea menor a un limite prefijado (que se considera cerca?)
+  = localidad, solo locales que coincidan con la localidad del usuario
+  = todos
+
+locales_favorito
+in:  usuario.id, local.id, favorito=(true|false)
+out:
+
+locales_detalle
+in:  usuario.id, local.id
+out: local.id, local.nombre, local.localidad, local.direccion, local.logo, local.foto:[url..], local.favorito
+
+---------------------------
+Eventos:
+
+eventos_lista
+in:  usuario.id, local.id, fecha
+out: {evento.id, evento.titulo, evento.fecha, evento.foto, evento.totalAsistentes, numAmigosAsistentes, soyAsistente}{...}
+***** preferiblemente: ordendados por fecha (mostrar solo los del mes al que pertenece la fecha indicada)
+
+eventos_usuario
+in:  usuario.id
+out: {evento.id, evento.titulo, evento.fecha, local.id, local.nombre}{...}
+
+eventos_asistencia
+in:  usuario.id, evento.id, asistir=(true|false)
+out:
+
+eventos_detalle
+in:  usuario.id, evento.id
+out: evento.id, evento.titulo, evento.fecha, evento.foto[url...], evento.descripcion, evento.totalAsistentens, numAmigosAsistentes, soyAsistente, local.id, local.nombre, local.direccion, local.localidad
+
+---------------------------
+Promos:
+
+promos_lista
+in:  usuario.id, orden=(ahora|distancia|alfa|favorito), filtro=(cerca|localidad|todos), [gps_lon, gps_lat], texto
+out: {promo.id, promo.descripcion, promo.disponibles, promo.fecha.ini, promo.fecha.fin, local.id, local.nombre, local.direccion, local.localidad}{...}
+***** orden
+  = ahora, ordenar por promo dentro de rango fecha.ini fecha.fin, que quede menos en acabar (fecha.fin mas proxima a la fecha/hora actual)
+  = distancia, ordendar ascendente por (gps_lon-local.lon)+(gps_lat-local.lat)
+  = alfa, ordenar alfabeticamente por titulo del evento
+  = favoritos, ordenar alfabeticamente, primero aquellos eventos de locales que sean favoritos
+***** filtro
+  = cerca, (gps_lon-local.lon)+(gps_lat-local.lat) sea menor a un limite prefijado (que se considera cerca?)
+  = localidad, solo locales que coincidan con la localidad del usuario
+  = todos
+
+promos_detalle
+in:  promo.id
+out: promo.id, promo.descripcion, promo.disponibles, promo.fecha.ini, promo.fecha.fin, x[promo.flyer], local.id, local.nombre, local.direccion, local.localidad
+***** notar que aqui se muestra tambien el flyer/codigoQR para la entrada/uso de la promo
+
+---------------------------
+Banners:
+
+obtener_banner
+in:  banner.ultimoId  (o -1 si no se han mostrado anteriores aun)
+out: banner.id,  banner.foto, banner.tiempo, [banner_url]
+***** puedes darmelos en orden, aleatorios, o como quieras...
+
+---------------------------
+Buscar:
+
+xxxxxx (se utilizará amigos_lista y gente_lista)
+xxxxxx buscar_amigos
+in:  usuario.id, texto, sugerir=[{id_redsocial, tipo_redsocial},{...}]
+out: {amigo.id, amigo.nombre, amigo.foto, amigo.numAmigosComunes, relacion=(amigo|solicitud|pendiente|candidato)} {...}
+***** filtro = frase a aparecer (total o parcialmente) en el nombre del amigo
+***** sugerir = lista de id para buscar usuarios en WeNight con ese id en facebook, que aun no sea amigo del usuario
+***** relacion = amigo=ya amigo en WeNight
+                 solicitud=solicitud recibida
+                 pendiente=solicitud enviada por el usuario
+                 candidato=usuario de WeNight, amigo en Facebook/otros, pero aun no amigo en We Night
+
+gente_lista
+in: usuario_id, filtro
+out: usuario_id, usuario_nombre, usuario_foto, numAmigosComunes, numAmigos, esAmigo, ubicacion
+
+
+locales_lista
+buscar_locales
+in:  usuario.id, filtro
+out: {local.id, local.nombre, local.foto, local.direccion, local.localidad, localFavorito}{...}
+***** filtro = frase a aparecer (total o parcialmente) en el nombre del local
+
+promos_lista
+buscar_promos
+in:  usuario.id
+out: {promo.id, promo.titulo, promo.fecha.ini, promo.fecha.fin, promo.disponibles, local.id, local.nombre, local.foto, local.direccion, local.localidad, localFavorito}{...}
+***** filtro = frase a aparecer (total o parcialmente) en el titulo de la promo, o nombre del local
+
+---------------------------
+
+

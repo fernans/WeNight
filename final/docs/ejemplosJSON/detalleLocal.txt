@@ -1,0 +1,18 @@
+Obtener detalle del local 12
+(identificandome como usuario 7)
+(para poder obtener num. de amigos -de user 7- que van a asistir a cada evento -32,54,60- del local -12- )
+
+detalleLocal.php?usuario=7&local=12
+
+{"status":1,
+"id":12,
+"nombre":"nombreLocal12",
+"ubicacion":{"lon":5.41,"lat":-3.4},
+"favorito":true,
+"detalle":"textoDetalleLocal12",
+"eventos":[
+   {"id":32, "titulo":"tituloEvento32Local12", "fecha":"06-07-2014 22:15", "amigos":3},
+   {"id":54, "titulo":"tituloEvento54Local12", "fecha":"12-07-2014 14:37", "amigos":5},
+   {"id":60, "titulo":"tituloEvento60Local12", "fecha":"19-07-2014 18:23", "amigos":0}
+   ]
+}

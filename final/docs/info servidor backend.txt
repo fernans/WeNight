@@ -1,0 +1,62 @@
+
+XXX-XXX-XXX (external domain)/
+
+Acceso CP:
+XXX-XXX-XXX (private domain)
+Usuario: 
+XXX-XXX-XXX (private email)
+Pass: 
+XXX-XXX-XXX (password)
+
+
+----------
+FTP
+----------
+XXX-XXX-XXX (private IP)
+XXX-XXX-XXX (username)
+XXX-XXX-XXX (password)
+
+
+----------
+BBDD
+----------
+
+Nombre del Database
+	XXX-XXX-XXX (database credential)
+
+Database Host
+	XXX-XXX-XXX (database credential)
+
+
+Usuario del Database
+	XXX-XXX-XXX (database credential)
+
+Password del Database
+	XXX-XXX-XXX (password)
+
+
+Usuario del Database
+	XXX-XXX-XXX (database credential)
+Password del Database
+	XXX-XXX-XXX (password)
+
+
+Usuario del Database
+	XXX-XXX-XXX (database credential)
+Password del Database
+	XXX-XXX-XXX (password)
+
+
+----------
+API
+----------
+XXX-XXX-XXX (external domain)/appexchange/datosUsuario.php
+XXX-XXX-XXX (external domain)/appexchange/amigos.php
+
+El primero puedes probarlo con el simulador de flash que me pasaste.
+Ambos puedes probarlos con:
+XXX-XXX-XXX (external domain)/appexchange/test/sendPostData.php
+
+
+
+----------

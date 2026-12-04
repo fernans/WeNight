@@ -1,0 +1,10 @@
+Apuntar el usuario (-7-) al evento 54
+
+eventoApuntar.php?usuario=7&evento=54
+
+{"status":1}
+
+--------------------------------
+(supongo algun tipo de error)
+
+{"status":0, "error":"No existe el evento indicado (54)"}

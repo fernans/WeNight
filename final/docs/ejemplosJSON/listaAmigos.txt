@@ -1,0 +1,13 @@
+Obtener lista de amigos (del usuario 7)
+ordenador por "ahora"
+
+listaAmigos.php?usuario=7
+
+{"status":1, 
+"lista":[
+    {"id":1, "nombre":"amigo1", "estado":"estado1", "ubicacion":{"lon":4.34,"lat":-3.4}, "foto":"http://server/app/ruta/foto1.jpg"},
+    {"id":2, "nombre":"amigo2", "estado":"estado2", "ubicacion":{"lon":7.52,"lat":-1.2}, "foto":"http://server/app/ruta/foto1.jpg"},
+    {"id":7, "nombre":"amigo7", "estado":"estado7", "ubicacion":{"lon":1.6,"lat":-3.7}, "foto":"http://server/app/ruta/foto1.jpg"},
+    {"id":9, "nombre":"amigo9", "estado":"estado8", "ubicacion":{"lon":12.0,"lat":-0.8}, "foto":"http://server/app/ruta/foto1.jpg"}
+    ]
+}

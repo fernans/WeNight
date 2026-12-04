@@ -1,0 +1,249 @@
+WeNight
+=======
+Desglose Pantallas y material, para app Android iPhone
+
+
+Los Fondos (o fondo unico general, compartido por todas las pantallas)
+Tendrán una zona central segura (se mostrará siempre)
+y un margen alrededor que se mostrará parcialmente (segun la proporcion de pantalla del dispositivo)
+[ver imagen plantilla ejemplo]
+   En pantallas mas altas, los laterales no se verán, pero se mostrarán zona superior/inferior del margen.
+   En pantallas mas anchas, lo superior/inferior no se verá, pero se mostrarán zonas laterales del margen.
+La zona segura siempre se mostrará centrada.
+
+Los elemntos de cabecera y barra de menú (ver Pantalla principal-marco)
+siempre se alinearán arriba del todo, y abajo del todo.
+(la barra superior conservará altura, distribuyendo logo y botones a los lados, sin escalar)
+(la barra inferior se escalará al ancho, por lo que puede ganar algo de altura)
+El resto de elementos se mostrarán en la zona central, siempre con scroll (si no cabe)
+
+
+===============================
+
+
+Pantanlla inicio
+- Fondo
+- Boton identificarse por Facebook
+- Boton identificarse por Twitter
+- Acepto las condiciones de uso (check, apagado y marcado)
+- Enlace a condiciones de uso
+
+
+Pantalla condiciones de uso
+- Fondo
+- Texto condiciones
+- Boton volver
+
+Se abrirá la identificación de Facebook
+Se abrirá la identificación de Twitter
+(tenemos que darnos de alta como developers en Facebook y en Twitter)
+
+Pantalla de datos de usuario
+- Fondo
+- Nombre
+- Ciudad
+- Edad
+- Boton OK
+- Mensaje (todos los datos son obligados)
+
+------------------------------------------
+
+
+Pantalla principal (marco)
+- Fondo
+- Barra superior (vacia, suficientemente larga)
+- Logo WeNigth (alinearé a la izquierda)
+- Boton Refrescar (normal y pulsado)
+- Boton Buscar (normal y pulsado)
+- Boton Opciones (normal y pulsado) --- ??? para que sirve este boton ??? ---
+- Barra inferior (fondo) - Lo escalaré para ocupar todo el ancho (puede crecer a lo alto)
+- Boton Mis Amigos (normal y pulsado)
+- Boton Mis Lugares (normal y pulsado)
+- Boton Mis Promos (normal y pulsado)
+- Boton Mi Cuenta (normal y pulsado)
+
+
+------------------------------------------
+
+Pantalla Lista Amigos
+- Fondo
+- Barra Filtro/Busqueda
+  [El desplegable puedo mostrarlo in-situ (pequeño), o que use el standard del telefono (comodo)] 
+- Zona Scroll (con o sin barra de scroll vertical ?)
+- Elementos:
+--- Area foto Amigo (para ver algo mientras/hasta que se cargue)
+--- Nombre (tipo letra, color, tamaño, area)
+--- Estado (tipo letra, color, tamaño, area)
+--- Ubicación (tipo letra, color, tamaño, area)
+*?? (Apuntarnos al evento: botón) ??*
+
+
+Pantalla Detalle Amigo
+- Fondo
+- Area Foto Amigo
+- Nombre
+- Estado
+- Num Amigos en Comun
+- Boton dejar de ser amigo
+- Boton Volver (a pantalla amigos o busqueda)
+
+
+------------------------------------------
+
+
+Pantalla Lista Lugares/Locales
+- Fondo
+- Barra Filtro/Busqueda
+  [Desplegables in-situ (pequeños), o standar (comodo)]
+- Banner (proporcion: se escalará al ancho, puede crecer a lo alto)
+- Zona Scroll (con o sin barra scroll)
+- Elementos:
+--- Area foto Local (para ver algo mientras/hasta que se cargue)
+--- Nombre (tipo letra, color, tamaño, area)
+----- Estrella de Favorito (marcado y desmarcada) (pop up confirmacion al quitar de favoritos)
+--- Ubicación ??? (tipo letra, color, tamaño, area) ?? no se muestra en la maqueta
+--- Evento Titulo   ??? (y si no tiene eventos... vacio) (si tiene varios, activo actual)
+--- Evento Fecha/Hora (y si no tiene eventos... vacio) (si tiene varios, activo actual)
+--- Numero amigos "asistiré" (y si no tiene eventos... vacio) (si tiene varios, activo actual)
+--- Boton "Alli estaré" (te apunta al evento, y si no tiene eventos, no se muestra)
+
+
+Pantalla Detalle Local
+- Fondo
+- Area Foto Local
+--- Nombre (tipo letra, color, tamaño, area)
+--- Ubicación (tipo letra, color, tamaño, area)
+--- Estrella de Favorito (pop up confirmacion al quitar de favoritos)
+--- Descripcion (area de texto)
+??? Banner ???
+??? Zona Scroll
+???--- Lista de Eventos activos de este local?
+???--- Titulo Evento
+???--- Fecha/Hora Evento
+???--- Numero de Amigos "asistiré"  (?? numero total asistentes / sean amigos o no ??)
+- Boton Volver (a pantalla lugares o busqueda)
+
+
+Pantalla Detalle Evento
+- Fondo
+- Area Foto del Local
+--- Nombre del Local
+--- Ubicación del Local
+- Titulo del Evento
+- Fecha y Hora (inicio y fin)
+- Descripción del Evento
+--- Numero de Amigos "asistiré" (?? numero total asistentes / sean amigos o no ??)
+--- Boton "Alli estaré" (te apunta/borra al evento)
+- Boton Volver (a pantalla lugares o busqueda)
+
+
+------------------------------------------
+
+
+Pantalla Promos / Ofertas
+- Fondo
+- Barra Filtro/Busqueda
+  [Desplegables in-situ (pequeños), o standar (comodo)]
+- Banner (proporcion: se escalará al ancho, puede crecer a lo alto)
+- Zona Scroll (con o sin barra scroll)
+- Elementos:
+--- Area foto Local
+--- Nombre Local
+--- Ubicación del Local
+--- Titulo PROMO/OFERTA
+--- Fecha/Hora Inicio Fin de la Oferta (o num de N-primeros)
+--- Boton "Ver QR"
+
+
+Pantalla QR
+- Fondo
+--- Area foto Local
+--- Nombre Local
+--- Ubicación del Local
+--- Titulo PROMO/OFERTA
+--- Fecha/Hora Inicio Fin de la Oferta (o num de N-primeros)
+--- Descripcion de la Oferta
+--- (Si N-primeros... cuantos quedan diponibles)  *indicar que es aproximado (si no se refresca, el dato el antiguo)
+- Imagen QR (Enlaza a app portal entrada)
+- Boton Volver (a pantalla promos o busqueda)
+
+
+------------------------------------------
+
+
+Pantalla Mi Cuenta
+- Fondo
+- Area Mi Foto
+-- Boton Editar Foto
+---- Menu pop-up: seleccionar foto, o hacer nueva.
+- Nombre
+-- Boton editar nombre
+- Estado (frase libre)
+-- Boton editar estado
+- Num Amigos (salta a Pantalla Lista Amigos)
+- Calendario Eventos (plantilla) (botones cambio mes/año) [recomiendo solo flechas cambio mes]
+-- Dia marcardo 
+--- pop-up: Si varios eventos un dia: lista de eventos (saltará a Detalle evento)
+- Favoritos (Salta a Pantalla Locales -filtrado por solo favoritos-)
+- ??? Historial ??? (que se tiene que hacer con esto?)
+- ??? Nuevos/Amigos-Solicitudes
+
+** ?? Visibilidad: (evento visible/invisible para los amigos) *** Donde/como ponemos esto (será por evento???)
+
+
+Pantalla Mi Cuenta / Solicitudes
+- Fondo
+- Area Mi Foto
+- Mi Nombre
+- Mi Estado
+--- Numero de Solicitudes Pendientes
+--- Zona Scroll (solicitudes)
+------ Foto Amigo solicitud
+------ Nombre amigo solicitud
+------ Numero amigos comunes con solicitante
+------ Boton Aceptar
+------ Boton Denegar
+- Boton Enviar Nueva Solicitud (salta a pantalla busqueda -en modo amigos sugerir-)
+
+
+------------------------------------------
+
+
+Pantalla Buscar (multimodo)
+- Fondo
+- Barra Filtro/Busqueda (modo: Amigos, Lugares, Promos)
+  [Desplegables in-situ (pequeños), o standar (comodo)]
+- Boton "sugerir amigos" (solo visible en modo Amigos)
+- Caja de Texto (a buscar)
+- Boton buscar
+
+modo Lugares: (filtrando lugares por nombre que contengan el texto)
+--- Zona Scroll
+----- Foto Local
+----- Nombre Local
+----- Ubicación
+----- (click salta a pantalla Detalle Local)
+
+modo Promos: (filtrando promos/ofertas con titulo que contengan el texto)
+--- Zona Scroll
+----- Foto Local
+----- Nombre Local
+----- Ubicación
+----- Titulo Oferta
+----- Fecha/Hora Inicio Fin de la Oferta (o num de N-primeros)
+----- (click salta a pantalla QR de la Oferta)
+
+modo Amigos: (filtrando amigos/solicitudes con nombre que contengan el texto)
+** (si boton sugerir activo, tambien muestra los amigos de facebook, aunque aun no sean amigos en WeNight)
+--- Zona Scroll
+----- Foto Amigo (si de facebook, puede estar vacia)
+----- Nombre
+----- Num Animgos comunes (solo si ya es amigo/solicitud de WeNight)
+------- Boton Amigo (si ya es amigo WeNight : salta a Pantalla Detalle Amigo)
+------- Boton Aceptar + Boton Denegar (si es solicitud WeNight)
+------- Enviar Solicitud (si de facebook, y aun no amigo en WeNight)
+
+
+------------------------------------------
+------------------------------------------
+------------------------------------------
